@@ -1,55 +1,36 @@
-# Prerequisites
-*.d
+.mypy_cache/
+.pytest_cache/
+/.project
+/.pydevproject
+/.settings
+/.cproject
+/.idea
+/.vscode
+build.sh
 
-# Object files
-*.o
-*.ko
-*.obj
-*.elf
+__pycache__
+/.coverage/
+/.coveragerc
+/install dir
+/work area
 
-# Linker output
-*.ilk
-*.map
-*.exp
+/meson-test-run.txt
+/meson-test-run.xml
+/meson-cross-test-run.txt
+/meson-cross-test-run.xml
 
-# Precompiled Headers
-*.gch
-*.pch
+.DS_Store
+*~
+*.swp
+packagecache
+.wraplock
+/MANIFEST
+/build
+/dist
+/meson.egg-info
 
-# Libraries
-*.lib
-*.a
-*.la
-*.lo
+/docs/built_docs
+/docs/hotdoc-private*
 
-# Shared objects (inc. Windows DLLs)
-*.dll
-*.so
-*.so.*
-*.dylib
-
-# Executables
-*.exe
-*.out
-*.app
-*.i*86
-*.x86_64
-*.hex
-
-# Debug files
-*.dSYM/
-*.su
-*.idb
-*.pdb
-
-# Kernel Module Compile Results
-*.mod*
-*.cmd
-.tmp_versions/
-modules.order
-Module.symvers
-Mkfile.old
-dkms.conf
-
-# debug information files
-*.dwo
+*.pyc
+/*venv*
