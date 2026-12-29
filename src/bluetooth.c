@@ -164,11 +164,9 @@ static void device_found(
 {
   GVariant *interfaces;
 
-
-  /* '@' yields the dictionary itself rather than an iterator over it */
   g_variant_get(
                 parameters,
-                "(&o@a{sa{sv}})",
+                "(&o@a{sa{sv}})", /* @ yields the directory */
                 NULL,
                 &interfaces
                );
@@ -451,16 +449,13 @@ size_t bt_get_devices(
 
 
 /* TODO: add connect & disconnect functionality  */
-ConnectStatus bt_connect(
-                         const BluetoothDevice *device)
-{
+ConnectStatus bt_connect(const BluetoothDevice *device) {
   (void)device;
-
-    return BT_STATUS_CONNECTED;
+  
+  return BT_STATUS_CONNECTED;
 }
 
-ConnectStatus bt_disconnect(const BluetoothDevice *device)
-{
+ConnectStatus bt_disconnect(const BluetoothDevice *device) {
   (void)device;
   return BT_STATUS_CONNECTED;
 }

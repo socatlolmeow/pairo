@@ -2,9 +2,28 @@
 #include "bluetooth.h"
 
 BluetoothDevice devices[128];
+bool scanning = false;
+static GtkWidget *device_box;
 
-static void AddDevice(GtkWidget *widget, gpointer user_data) {
+
+static void AddDevice(BluetoothDevice *device) {
+  // TODO //
+
+  const char *name = device->name[0] ? device->name : "Unknown";
+  GtkWidget *button = gtk_button_new_with_label(name);
   
+  button = gtk_button_new_with_label(name);  
+  gtk_box_append(GTK_BOX(device_box), button);
+}
+
+static void on_scan_toggled(GtkToggleButton *button, gpointer user_data) {
+  gboolean scanning = gtk_toggle_button_get_active(button);
+  gtk_button_set_label(GTK_BUTTON(button), scanning ? "Stop scanning" : "Scan");
+  if (scanning) {
+    bt_start_scan();
+  } else {
+    bt_stop_scan();
+  }
 }
 
 static gboolean print_devices(gpointer user_data)
@@ -12,38 +31,45 @@ static gboolean print_devices(gpointer user_data)
     (void)user_data;
     size_t device_count = bt_get_devices(devices, 128);
 
-    printf("[ LOOP ]\n");
-    printf("----------------\n");
-    for (size_t i = 0; i < device_count; i++) {
-      printf("Name: %s - Address: %s - RSSI: %d\n",
-             devices[i].name[0] ? devices[i].name : "Unknown",
-             devices[i].address, devices[i].rssi);
-      
+    GtkWidget *child;
+    while ((child = gtk_widget_get_first_child(device_box)) != NULL) {
+      gtk_box_remove(GTK_BOX(device_box), child);
     }
-    printf("----------------\n");
+    
+    for (size_t i = 0; i < device_count; i++) {
+    }
     return G_SOURCE_CONTINUE;
+}
+
+int start_scanning(GtkWidget *widget, gpointer data) {
+  if (bt_start_scan()) {
+    g_print("Started scanning!");
+  } else {
+      g_print("Scanning failed");
+    }
 }
 
 static void on_activate(GtkApplication *app, gpointer user_data)
 {
-    GtkWidget *window;
-    GtkWidget *box;
+  GtkWidget *window, *box, *scan_button;
+  
+  window = gtk_application_window_new(app);
+  gtk_window_set_title(GTK_WINDOW(window), "Pairo");
+  gtk_window_set_default_size(GTK_WINDOW(window), 800, 600);
+  
+  box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
+  gtk_window_set_child(GTK_WINDOW(window), box);
+  
+  scan_button = gtk_toggle_button_new_with_label("Scan");
+  g_signal_connect(scan_button, "toggled", G_CALLBACK(on_scan_toggled), NULL);
+  gtk_box_append(GTK_BOX(box), scan_button);
 
-    window = gtk_application_window_new(app);
-    gtk_window_set_title(GTK_WINDOW(window), "Pairo");
-    gtk_window_set_default_size(GTK_WINDOW(window), 800, 600);
+  device_box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 5);
+  gtk_box_append(GTK_BOX(box), device_box);
 
-    box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
-    gtk_window_set_child(GTK_WINDOW(window), box);
-
-    if (bt_start_scan()) {
-      g_print("Scanning started\n");
-      g_timeout_add_seconds(5, print_devices, NULL);
-    } else {
-        g_print("Failed to start scan\n");
-    }
-
-    gtk_window_present(GTK_WINDOW(window));
+  g_timeout_add_seconds(1, print_devices, NULL);
+  
+  gtk_window_present(GTK_WINDOW(window));
 }
 
 
