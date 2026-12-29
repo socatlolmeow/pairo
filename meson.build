@@ -8,10 +8,12 @@ project(
 
 dependencies = [
   dependency('gtk4'),
+  dependency('gio-2.0'),
 ]
 
 sources = [
   'src/main.c',
+  'src/bluetooth.c',
 ]
 
 executable(

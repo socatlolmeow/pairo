@@ -3,6 +3,7 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include <stddef.h>
 
 typedef struct {
   char address[18];     /* mac address */
@@ -26,8 +27,16 @@ typedef enum {
   BT_STATUS_CONNECTED,
   BT_STATUS_CONNECTING,
   BT_STATUS_FAILED,
+  BT_STATUS_DISCONNECTED,
 } ConnectStatus;
 
 ConnectStatus bt_connect(const BluetoothDevice *device);
+ConnectStatus bt_disconnect(const BluetoothDevice *device);
+
+bool bt_start_scan(void);
+void bt_stop_scan(void);
+
+size_t bt_get_devices(BluetoothDevice *devices,
+                      size_t max_devices);
 
 #endif
