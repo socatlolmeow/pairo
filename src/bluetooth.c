@@ -420,6 +420,11 @@ void bt_stop_scan(void)
   g_object_unref(connection);
 
   connection = NULL;
+  signal_id = 0;
+  changed_signal_id = 0;
+
+  /* The next scan starts with an empty list */
+  device_count = 0;
 
 
   printf("Bluetooth scanning stopped\n");
